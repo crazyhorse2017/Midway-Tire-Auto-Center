@@ -26,7 +26,7 @@ export default function Reveal({ children, className = "", delay = 0 }: RevealPr
           observer.unobserve(entry.target);
         }
       },
-      { rootMargin: "0 0 -8% 0", threshold: 0.12 },
+      { rootMargin: "0px 0px -8% 0px", threshold: 0.12 },
     );
 
     observer.observe(element);

@@ -13,7 +13,7 @@ Create a production build with `npm run build`; preview it with `npm run preview
 
 ## Current pages
 
-- `/` — home, service overview, published offers, and visit information
+- `/` — home, service overview, published offers, nine hand-picked Google review links, and visit information
 - `/services` — service categories listed on the current business website
 - `/tires` — tire and wheel information
 - `/about` — business overview
@@ -30,7 +30,7 @@ The old `/form.html` address remains an alias for `/appointment`.
 - The hosted form is reachable and contains vehicle/service fields plus repair authorization, diagnosis, shop-supplies, storage, and payment terms. Its HTTP response did not include `X-Frame-Options` or a Content-Security-Policy header, but an embedded submission flow and owner notifications were not tested. The redesign therefore keeps the provider handoff instead of replacing it with a custom form.
 - The prior local SQLite endpoint accepted requests but did not notify the business or provide staff access. It has been removed; no customer submissions are retained by this redesign. Submitting through the third-party form was not tested because that could create a real business request.
 - The original export was not recoverable, so its HTML is not used as a local baseline. The currently published logo was saved locally. A generic-looking hero image was not carried forward; genuine shop photography is still needed.
-- The prior redesign contained hard-coded review excerpts and abbreviated attributions, a rating, and business claims about certifications, ownership, and time in business. These are not reproduced here pending owner verification. The reviews page links to the existing Google listing instead.
+- The prior redesign contained hard-coded review excerpts and abbreviated attributions, a rating, and business claims about certifications, ownership, and time in business. Review excerpts and unverified claims are not reproduced. The homepage now links to nine user-selected Google reviews; the reviews page continues to link to the business listing.
 - The published contact page gives conflicting street-address formats. Public hours and promotions are carried with explicit “published online”/“confirm with the shop” context. The email in the business configuration comes from the project brief; the business should verify it before launch.
 - The prior form/API did not establish current appointment availability, create confirmed bookings, or send notifications. This implementation does not claim that a form submission is a confirmed appointment.
 

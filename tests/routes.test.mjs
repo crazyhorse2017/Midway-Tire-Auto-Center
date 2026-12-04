@@ -33,8 +33,8 @@ const routes = [
   ["/about", "Midway Tire"],
   ["/reviews", "Read customer reviews"],
   ["/contact", "Contact the shop"],
-  ["/appointment", "Send a service request"],
-  ["/form.html", "Send a service request"],
+  ["/appointment", "Tell us what your vehicle needs."],
+  ["/form.html", "Tell us what your vehicle needs."],
 ];
 
 for (const [path, expectedHeading] of routes) {
@@ -48,8 +48,15 @@ for (const [path, expectedHeading] of routes) {
 test("appointment page retains the hosted provider and unconfirmed-request language", () => {
   const markup = renderRoute("/appointment");
   assert.ok(markup.includes("link.midwaytireofrockville.com/widget/form/SSJQXhkgPNIkbWGFAFLU"));
-  assert.ok(markup.includes("does not confirm an appointment"));
+  assert.ok(markup.includes("not a confirmed appointment"));
   assert.ok(markup.includes('title="Midway Tire and Auto Center service request form"'));
+});
+
+test("home page features the supplied five-star Google review links", () => {
+  const markup = renderRoute("/");
+  assert.ok(markup.includes("Five-star feedback"));
+  assert.equal((markup.match(/class="featured-review-card"/g) ?? []).length, 9);
+  assert.equal((markup.match(/aria-label="5 out of 5 stars"/g) ?? []).length, 9);
 });
 
 test("unknown paths render the not-found page rather than homepage content", () => {

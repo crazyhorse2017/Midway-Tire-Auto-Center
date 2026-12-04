@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarDays, CarFront, Clock3, Phone, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import FeaturedGoogleReviews from "../components/FeaturedGoogleReviews";
 import Reveal from "../components/Reveal";
 import { business, publishedPromotions } from "../data/business";
 import { serviceCategories } from "../data/services";
@@ -61,6 +62,8 @@ export default function HomePage() {
             </div>
           </div>
         </section>
+
+        <FeaturedGoogleReviews />
 
         <section aria-labelledby="services-heading" className="section section-services">
           <div className="site-container">
