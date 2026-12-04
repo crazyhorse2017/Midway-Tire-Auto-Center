@@ -1,6 +1,7 @@
 import { ArrowRight, CalendarDays, CarFront, Clock3, Phone, Wrench } from "lucide-react";
 import { Link } from "react-router-dom";
 import Seo from "../components/Seo";
+import Reveal from "../components/Reveal";
 import { business, publishedPromotions } from "../data/business";
 import { serviceCategories } from "../data/services";
 
@@ -63,7 +64,7 @@ export default function HomePage() {
 
         <section aria-labelledby="services-heading" className="section section-services">
           <div className="site-container">
-            <div className="section-title-row">
+            <Reveal className="section-title-row">
               <div>
                 <p className="eyebrow">Service directory</p>
                 <h2 id="services-heading">How can we help?</h2>
@@ -72,7 +73,7 @@ export default function HomePage() {
                 </p>
               </div>
               <Link className="text-link" to="/services">See all services <ArrowRight size={16} /></Link>
-            </div>
+            </Reveal>
             <div className="service-grid">
               {serviceCategories.slice(0, 4).map((service) => (
                 <article className="service-card" key={service.name}>

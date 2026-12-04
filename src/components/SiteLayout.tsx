@@ -21,12 +21,20 @@ const navigation = [
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
   const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [location.pathname]);
+
+  useEffect(() => {
+    const updateHeader = () => setScrolled(window.scrollY > 12);
+    updateHeader();
+    window.addEventListener("scroll", updateHeader, { passive: true });
+    return () => window.removeEventListener("scroll", updateHeader);
+  }, []);
 
   function closeMenu() {
     setMenuOpen(false);
@@ -40,7 +48,7 @@ export function SiteHeader() {
           <a href={business.phoneLink}><Phone size={14} />{business.phone}</a>
         </div>
       </div>
-      <header className="site-header">
+      <header className={`site-header${scrolled ? " site-header-scrolled" : ""}`}>
         <div className="site-container header-inner">
           <Link className="brand" to="/" aria-label={`${business.name} home`} onClick={closeMenu}>
             <img src="/midway-logo.png" alt="" width="56" height="56" />
