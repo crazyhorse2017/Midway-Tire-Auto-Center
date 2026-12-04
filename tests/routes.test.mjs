@@ -49,6 +49,7 @@ test("appointment page retains the hosted provider and unconfirmed-request langu
   const markup = renderRoute("/appointment");
   assert.ok(markup.includes("link.midwaytireofrockville.com/widget/form/SSJQXhkgPNIkbWGFAFLU"));
   assert.ok(markup.includes("does not confirm an appointment"));
+  assert.ok(markup.includes('title="Midway Tire and Auto Center service request form"'));
 });
 
 test("unknown paths render the not-found page rather than homepage content", () => {

@@ -140,13 +140,27 @@ button:disabled { cursor: not-allowed; opacity: .6; }
 .hours-list dt { font-weight: 800; }
 .hours-list dd { margin: 0; text-align: right; }
 .appointment-main { background: #f5f6f7; }
-.appointment-content { max-width: 900px; }
+.appointment-content { max-width: 1160px; }
 .back-link { display: inline-flex; align-items: center; gap: 7px; margin-bottom: 36px; color: #5c6269; font-size: 13px; font-weight: 800; }
 .back-link:hover { color: #a51d28; }
-.provider-notice { align-items: flex-start; max-width: 760px; background: #fffbed; }
+.appointment-layout { display: grid; grid-template-columns: 280px minmax(0, 1fr); align-items: start; gap: 20px; margin-top: 38px; }
+.appointment-sidebar { display: grid; gap: 12px; }
+.appointment-info { border: 1px solid #e0e3e6; border-radius: 8px; padding: 18px; background: white; }
+.appointment-info h2 { margin: 0 0 14px; color: #20252a; font-size: 15px; font-weight: 900; }
+.appointment-info > a { display: flex; align-items: flex-start; gap: 8px; margin-top: 10px; color: #515960; font-size: 12px; font-weight: 700; line-height: 1.55; }
+.appointment-info > a svg { flex: 0 0 auto; color: #a51d28; }
+.provider-notice { align-items: flex-start; max-width: none; margin: 0; border: 0; border-radius: 0; padding: 0; background: transparent; }
 .provider-notice svg { flex: 0 0 auto; margin-top: 2px; color: #8d6d00; }
-.provider-notice p { margin: 0; }
-.provider-button { margin-top: 25px; }
+.provider-notice p { margin: 0; color: #61686f; font-size: 12px; }
+.appointment-hours { display: flex; align-items: flex-start; gap: 8px; margin: 10px 0 0; color: #61686f; font-size: 12px; }
+.appointment-hours svg { flex: 0 0 auto; color: #a51d28; }
+.appointment-hours span { display: grid; line-height: 1.45; }
+.appointment-hours strong { color: #343a40; }
+.booking-form-card { overflow: hidden; border: 1px solid #dfe2e5; border-radius: 9px; background: white; box-shadow: 0 12px 35px #171b200d; }
+.booking-form-heading { display: flex; min-height: 78px; align-items: center; justify-content: space-between; gap: 20px; border-bottom: 1px solid #e5e7e9; padding: 14px 22px; }
+.booking-form-heading h2 { margin: 4px 0 0; color: #20252a; font-size: 20px; font-weight: 900; }
+.booking-open-link { flex: 0 0 auto; color: #a51d28; font-size: 12px; font-weight: 900; text-decoration: underline; text-underline-offset: 3px; }
+.booking-iframe { display: block; width: 100%; height: 1180px; border: 0; background: #fff; }
 .provider-fallback { margin-top: 18px; color: #596169; font-size: 13px; }
 .provider-fallback a { color: #a51d28; font-weight: 800; text-decoration: underline; text-underline-offset: 2px; }
 .site-footer { background: #171b20; color: #fff; }
@@ -189,6 +203,11 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   .offers-layout, .faq-layout { grid-template-columns: 1fr; gap: 24px; }
   .visit-panel { align-items: flex-start; flex-direction: column; }
   .contact-grid, .tire-info-grid, .about-contact { grid-template-columns: 1fr; }
+  .appointment-layout { grid-template-columns: 1fr; }
+  .appointment-sidebar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .appointment-info:last-child { grid-column: 1 / -1; }
+  .appointment-hours { display: inline-flex; width: calc(50% - 8px); vertical-align: top; }
+  .booking-iframe { height: 1320px; }
 }
 @media (max-width: 520px) {
   .site-container { width: min(100% - 30px, 1160px); }
@@ -209,6 +228,12 @@ button:disabled { cursor: not-allowed; opacity: .6; }
   .page-actions, .page-actions .button { width: 100%; }
   .review-link-card { align-items: flex-start; padding: 16px; }
   .review-link-card > svg { margin-top: 12px; }
+  .appointment-sidebar { grid-template-columns: 1fr; }
+  .appointment-info:last-child { grid-column: auto; }
+  .appointment-hours { display: flex; width: 100%; }
+  .booking-form-heading { align-items: flex-start; flex-direction: column; padding: 16px; }
+  .booking-form-heading h2 { font-size: 18px; }
+  .booking-iframe { height: 1500px; }
   .footer-grid { grid-template-columns: 1fr; gap: 25px; padding-block: 36px; }
   .footer-bottom-inner { padding-block: 12px; }
   .footer-bottom-inner span:last-child { display: none; }
