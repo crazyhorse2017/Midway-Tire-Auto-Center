@@ -15,7 +15,6 @@ const navigation = [
   { label: "Services", to: "/services" },
   { label: "Tires", to: "/tires" },
   { label: "About", to: "/about" },
-  { label: "Reviews", to: "/reviews" },
   { label: "Contact", to: "/contact" },
 ];
 

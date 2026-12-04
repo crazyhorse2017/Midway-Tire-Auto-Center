@@ -1,6 +1,5 @@
-import { ArrowRight, ExternalLink, Star } from "lucide-react";
-import { Link } from "react-router-dom";
-import { featuredGoogleReviewUrls } from "../data/featuredReviews";
+import { ExternalLink, Star } from "lucide-react";
+import { featuredGoogleReviews } from "../data/featuredReviews";
 
 export default function FeaturedGoogleReviews() {
   return (
@@ -9,31 +8,28 @@ export default function FeaturedGoogleReviews() {
         <div className="section-title-row">
           <div>
             <p className="eyebrow">Google reviews</p>
-            <h2 id="featured-reviews-heading">Five-star feedback</h2>
+            <h2 id="featured-reviews-heading">What customers are saying</h2>
             <p className="section-intro">
-              Hand-picked reviews from Google. Open a review to read the customer’s full words and attribution.
+              Hand-picked five-star reviews from Google.
             </p>
           </div>
-          <Link className="text-link" to="/reviews">More about reviews <ArrowRight size={16} /></Link>
         </div>
         <div className="featured-review-grid">
-          {featuredGoogleReviewUrls.map((url, index) => (
-            <a
-              aria-label={`Read selected five-star Google review ${index + 1}`}
-              className="featured-review-card"
-              href={url}
-              key={url}
-              rel="noreferrer"
-              target="_blank"
-            >
+          {featuredGoogleReviews.map((review) => (
+            <article className="featured-review-card" key={review.url}>
               <span aria-label="5 out of 5 stars" className="featured-review-stars">
                 {Array.from({ length: 5 }, (_, star) => (
                   <Star aria-hidden="true" fill="currentColor" key={star} size={16} />
                 ))}
               </span>
-              <strong>Selected Google review</strong>
-              <span className="featured-review-action">Read the review <ExternalLink size={15} /></span>
-            </a>
+              <blockquote className="featured-review-quote">{review.quote}</blockquote>
+              <div className="featured-review-footer">
+                <strong>{review.author}</strong>
+                <a className="featured-review-action" href={review.url} rel="noreferrer" target="_blank">
+                  Read more <ExternalLink size={15} />
+                </a>
+              </div>
+            </article>
           ))}
         </div>
       </div>

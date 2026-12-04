@@ -13,11 +13,10 @@ Create a production build with `npm run build`; preview it with `npm run preview
 
 ## Current pages
 
-- `/` — home, service overview, published offers, nine hand-picked Google review links, and visit information
+- `/` — home, service overview, published offers, hand-picked Google review excerpts, and visit information
 - `/services` — service categories listed on the current business website
 - `/tires` — tire and wheel information
 - `/about` — business overview
-- `/reviews` — link to the current Google Business listing
 - `/contact` — phone, email, address, and published hours
 - `/appointment` — handoff to the existing LeadConnector service-request form
 
@@ -30,14 +29,14 @@ The old `/form.html` address remains an alias for `/appointment`.
 - The hosted form is reachable and contains vehicle/service fields plus repair authorization, diagnosis, shop-supplies, storage, and payment terms. Its HTTP response did not include `X-Frame-Options` or a Content-Security-Policy header, but an embedded submission flow and owner notifications were not tested. The redesign therefore keeps the provider handoff instead of replacing it with a custom form.
 - The prior local SQLite endpoint accepted requests but did not notify the business or provide staff access. It has been removed; no customer submissions are retained by this redesign. Submitting through the third-party form was not tested because that could create a real business request.
 - The original export was not recoverable, so its HTML is not used as a local baseline. The currently published logo was saved locally. A generic-looking hero image was not carried forward; genuine shop photography is still needed.
-- The prior redesign contained hard-coded review excerpts and abbreviated attributions, a rating, and business claims about certifications, ownership, and time in business. Review excerpts and unverified claims are not reproduced. The homepage now links to nine user-selected Google reviews; the reviews page continues to link to the business listing.
+- The prior redesign contained unverified review excerpts, abbreviated attributions, a rating, and business claims about certifications, ownership, and time in business. The homepage now features review excerpts and attributions supplied by the business with links to their Google reviews; other unverified claims are not reproduced.
 - The published contact page gives conflicting street-address formats. Public hours and promotions are carried with explicit “published online”/“confirm with the shop” context. The email in the business configuration comes from the project brief; the business should verify it before launch.
 - The prior form/API did not establish current appointment availability, create confirmed bookings, or send notifications. This implementation does not claim that a form submission is a confirmed appointment.
 
 ## Implementation plan and remaining checks
 
 1. Establish a separate baseline. **Blocked:** the original export is absent from both the worktree and Git history. The current public site and hosted form are documented above as references, not represented as the original files.
-2. Organize customer information into concise pages and centralize business details. **Implemented** for Home, Services, Tires, About, Reviews, Contact, and service-request handoff.
+2. Organize customer information into concise pages and centralize business details. **Implemented** for Home, Services, Tires, About, Contact, and service-request handoff. Selected review excerpts appear on the homepage.
 3. Use the existing booking provider without losing its service terms. **Implemented** as an explicit handoff. Provider submission, notifications, iframe support, and customizability still require account-owner confirmation/testing.
 4. Verify business data and claims with the owner before launch. **Outstanding:** correct street address, email, hours, active promotion terms/expiry, service catalog, payment policy, and any certifications/ownership/experience claims.
 5. Add genuine business photography and confirm permission for identifiable people or vehicles. **Outstanding:** no verified original shop/staff photos were available in the repository.

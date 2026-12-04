@@ -1,11 +1,14 @@
-export const featuredGoogleReviewUrls = [
-  "https://maps.app.goo.gl/xvgPKRNk6N6RXDrs7",
-  "https://maps.app.goo.gl/bD5Hvdb8ft6Dz5jY9",
-  "https://maps.app.goo.gl/tG3pCVaUR5uvSxwW6",
-  "https://maps.app.goo.gl/2KCVjKY8uK84g2cTA",
-  "https://maps.app.goo.gl/6KTpHp3RdhFhcyNX9",
-  "https://maps.app.goo.gl/JD3ZaZZPwaJXJo3Z6",
-  "https://maps.app.goo.gl/kRn6hthRFkGn2jyu6",
-  "https://maps.app.goo.gl/jwBqxjq1rH7K1SV47",
-  "https://maps.app.goo.gl/hHKXs9FNfySWHuXEA",
+export const featuredGoogleReviews = [
+  {
+    author: "Emily Bzdega",
+    quote:
+      "They are so dedicated to their clients. Efficient, honest, and care about your car maintenance. Could not recommend more!",
+    url: "https://maps.app.goo.gl/bD5Hvdb8ft6Dz5jY9",
+  },
+  {
+    author: "Felix Mensah",
+    quote:
+      "This shop is the most honest and truthful shop I have known for years, the owner and all the mechanics that works there are super friendly, while coming in, and they make sure they always goes above and beyond. When I take my car to the shop, I am at peace knowing I have the right team...",
+    url: "https://maps.app.goo.gl/tG3pCVaUR5uvSxwW6",
+  },
 ] as const;

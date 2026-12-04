@@ -6,7 +6,6 @@ import AppointmentPage from "./pages/AppointmentPage";
 import ContactPage from "./pages/ContactPage";
 import HomePage from "./pages/HomePage";
 import NotFoundPage from "./pages/NotFoundPage";
-import ReviewsPage from "./pages/ReviewsPage";
 import ServicesPage from "./pages/ServicesPage";
 import TiresPage from "./pages/TiresPage";
 
@@ -27,7 +26,6 @@ export default function App() {
           <Route path="/services" element={<ServicesPage />} />
           <Route path="/tires" element={<TiresPage />} />
           <Route path="/about" element={<AboutPage />} />
-          <Route path="/reviews" element={<ReviewsPage />} />
           <Route path="/contact" element={<ContactPage />} />
           <Route path="/appointment" element={<AppointmentPage />} />
           <Route path="/form.html" element={<AppointmentPage />} />
